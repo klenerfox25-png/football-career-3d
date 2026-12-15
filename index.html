@@ -1303,7 +1303,20 @@ function App(){
     scr==='game'&&ps&&h(PauseUI,{pan,setPan,resume,home}),
     h('div',{className:'rot'},h('div',{className:'ph'}),h('div',null,'Поверните телефон',h('small',null,'Игра работает в горизонтальном режиме'))),
     h('div',{className:'load'+(ld?' on':'')},h('div',{className:'spin'}),h('div',null,'ЗАГРУЗКА')));
-}
+}(function(){
+  function report(e){
+    const msg=(e && (e.message || e.reason && e.reason.message || e.reason)) || 'Неизвестная ошибка';
+    let box=document.getElementById('runtime-error');
+    if(!box){
+      box=document.createElement('div');
+      box.style.cssText='position:fixed;z-index:99999;inset:12px;background:#160d12;color:#fff;padding:18px;border:2px solid red;border-radius:12px;font:14px/1.5 monospace;white-space:pre-wrap;overflow:auto';
+      document.body.appendChild(box);
+    }
+    box.textContent='ОШИБКА МАТЧА:\n'+String(msg);
+  }
+  addEventListener('error',report);
+  addEventListener('unhandledrejection',report);
+})();
 ['touchmove','gesturestart','contextmenu','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest('.scroll')))e.preventDefault()},{passive:false}));
 ReactDOM.createRoot(document.getElementById('root')).render(h(App));
 </script>
