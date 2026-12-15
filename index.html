@@ -364,7 +364,7 @@ function startMenu(mount){
     const f=pl.rotation.y;ball.position.set(P.x+.5*Math.cos(f)+.7*Math.sin(f),.3,P.z-.5*Math.sin(f)+.7*Math.cos(f));
     ring.rotation.z+=DT*.6;ring.scale.setScalar(sc);r.render(scene,cam)};
   raf=requestAnimationFrame(frame);
-  return()=>{cancelAnimationFrame(raf);removeEventListener('resize',fit);G.q=null;r.dispose();r.forceContextLoss&&r.forceContextLoss();r.domElement.remove()};
+  return()=>{cancelAnimationFrame(raf);removeEventListener('resize',fit);G.q=null;r.dispose();r.domElement.remove()};
 }
 
 const HW=31,HL=50,GW=5,GH=3.2,BR=.3;
@@ -1159,7 +1159,7 @@ function start(mount,onHud,ev,onReady){
     if(k===' '){if(v&&!inp.charging)inp.charging=true;else if(!v&&inp.charging){inp.charging=false;inp.fire=true}}};
   const kd=e=>key(e,1),ku=e=>key(e,0);addEventListener('keydown',kd);addEventListener('keyup',ku);
   const blur=()=>{inp.x=inp.y=0;inp.sprint=inp.matchup=inp.charging=false};addEventListener('blur',blur);const rs=()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',rs);
-  return()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',rs);G.q=null;r.dispose();r.forceContextLoss&&r.forceContextLoss();r.domElement.remove()};
+  return()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',rs);G.q=null;r.dispose();r.domElement.remove()};
 }
 
 function Stick(){
